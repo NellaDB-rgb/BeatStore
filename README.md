@@ -1,16 +1,25 @@
-# React + Vite
+# BeatStore 🎧
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+E-commerce desarrollado con **React** + **Vite** enfocado en equipamiento DJ, controladores, mixers y música electrónica, con autenticación y base de datos en la nube mediante **Firebase** (Authentication y Cloud Firestore).
 
-Currently, two official plugins are available:
+## Funcionalidades principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Catálogo en Firestore:** visualización de productos almacenados en Cloud Firestore, con opción de importación inicial desde `public/productos.json`.
+- **Búsqueda y filtrado:** buscador en tiempo real por nombre o categoría y filtros dinámicos por categoría con paginación.
+- **Detalle de producto:** vista individual con información del producto, selección de cantidad y agregado al carrito.
+- **Carrito de compras (`CartContext`):** sumar y restar cantidades, eliminar ítems, vaciar carrito, cálculo de totales y confirmación de compra.
+- **Autenticación y control de acceso (`AuthContext` + `ProtectedRoute`):** inicio de sesión y registro con Firebase Auth, restringiendo las acciones de crear, editar y eliminar productos al rol administrador.
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** + **Vite**
+- **React Router DOM**
+- **Context API** (`AuthContext`, `CartContext`)
+- **Firebase Authentication** y **Cloud Firestore**
 
-## Expanding the ESLint configuration
+## Instalación y ejecución en local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/NellaDB-rgb/BeatStore.git](https://github.com/NellaDB-rgb/BeatStore.git)
+   cd BeatStore

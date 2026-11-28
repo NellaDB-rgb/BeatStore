@@ -1,12 +1,20 @@
 import React from 'react';
 
-export const FormProducto = ({ form, handleChange, handleSubmit, submitted }) => {
+export const FormProducto = ({ form, handleChange, handleSubmit, submitted, isEditing, loading, error }) => {
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>AGREGAR NUEVO PRODUCTO</h2>
-      <p style={styles.subtitle}>Carga de ítems al catálogo de BeatStore</p>
+      <h2 style={styles.title}>{isEditing ? 'EDITAR PRODUCTO' : 'AGREGAR NUEVO PRODUCTO'}</h2>
+      <p style={styles.subtitle}>
+        {isEditing ? 'Modificá los datos en Firestore' : 'Carga de ítems al catálogo de BeatStore'}
+      </p>
 
-      {submitted && <div style={styles.successMessage}>✓ Producto cargado/simulado con éxito</div>}
+      {submitted && (
+        <div style={styles.successMessage}>
+          ✓ {isEditing ? 'Producto actualizado con éxito' : 'Producto guardado en Firestore con éxito'}
+        </div>
+      )}
+
+      {error && <div style={styles.errorMessage}>{error}</div>}
 
       <form onSubmit={handleSubmit} style={styles.form}>
         <div style={styles.field}>
@@ -30,6 +38,7 @@ export const FormProducto = ({ form, handleChange, handleSubmit, submitted }) =>
             value={form.price}
             onChange={handleChange}
             placeholder="Ej: 2199"
+            min="1"
             required
             style={styles.input}
           />
@@ -58,7 +67,22 @@ export const FormProducto = ({ form, handleChange, handleSubmit, submitted }) =>
           />
         </div>
 
-        <button type="submit" style={styles.button}>CARGAR PRODUCTO →</button>
+        <div style={styles.field}>
+          <label style={styles.label}>Descripción (mínimo 10 caracteres)</label>
+          <textarea
+            name="description"
+            value={form.description}
+            onChange={handleChange}
+            placeholder="Detalle técnico, sello discográfico, estado..."
+            rows="3"
+            required
+            style={styles.input}
+          />
+        </div>
+
+        <button type="submit" disabled={loading} style={styles.button}>
+          {loading ? 'GUARDANDO...' : isEditing ? 'GUARDAR CAMBIOS →' : 'CARGAR PRODUCTO →'}
+        </button>
       </form>
     </div>
   );
@@ -92,6 +116,16 @@ const styles = {
     backgroundColor: 'rgba(0, 255, 204, 0.1)',
     border: '1px solid #00ffcc',
     color: '#00ffcc',
+    padding: '0.8rem',
+    borderRadius: '6px',
+    textAlign: 'center',
+    marginBottom: '1.5rem',
+    fontFamily: "'Space Grotesk', sans-serif"
+  },
+  errorMessage: {
+    backgroundColor: 'rgba(255, 51, 102, 0.12)',
+    border: '1px solid #ff3366',
+    color: '#ff6b8b',
     padding: '0.8rem',
     borderRadius: '6px',
     textAlign: 'center',
