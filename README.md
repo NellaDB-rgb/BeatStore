@@ -2,6 +2,8 @@
 
 E-commerce desarrollado con **React** + **Vite** enfocado en equipamiento DJ, controladores, mixers y música electrónica, con autenticación y base de datos en la nube mediante **Firebase** (Authentication y Cloud Firestore).
 
+🔗 **Demo en vivo:** [beat-store-six-wheat.vercel.app](https://beat-store-six-wheat.vercel.app)
+
 ## Funcionalidades principales
 
 - **Catálogo en Firestore:** visualización de productos almacenados en Cloud Firestore, con opción de importación inicial desde `public/productos.json`.
@@ -16,10 +18,16 @@ E-commerce desarrollado con **React** + **Vite** enfocado en equipamiento DJ, co
 - **React Router DOM**
 - **Context API** (`AuthContext`, `CartContext`)
 - **Firebase Authentication** y **Cloud Firestore**
+- **Vercel** (despliegue y rewrites para SPA)
 
 ## Instalación y ejecución en local
 
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/NellaDB-rgb/BeatStore.git](https://github.com/NellaDB-rgb/BeatStore.git)
+   git clone https://github.com/NellaDB-rgb/BeatStore.git
    cd BeatStore
+
+## Credenciales de acceso (Panel Administrador)
+
+- **Usuario:** `admin@gmail.com`
+- **Contraseña:** `admin123`
